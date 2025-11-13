@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Calendário do Movimento de Mulheres Olga Benario - Mulheres em luta pela revolução">
+    <meta name="keywords" content="Olga Benario, Movimento de Mulheres, Feminismo, Socialismo, calendário, atividades">
+    <meta name="author" content="Movimento de Mulheres Olga Benario">
+    <title>Calendário Movimento Olga Benario</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@200..700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <img src="logo-olga-circular.jpg" alt="Logo do Movimento de Mulheres Olga Benario">
+            </div>
+            <div class="header-text">
+                <h1>Calendário Olga Benario</h1>
+                <p>São flores, são armas, mulheres em ação, unidas na luta, pela revolução</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main>
+        <div class="calendars-container">
+            <!-- CALENDAR CARD -->
+            <div class="calendar-card">
+                <!-- CONTROLS -->
+                <div class="calendar-controls">
+                    <button 
+                        data-mode="DAY" 
+                        onclick="changeView('DAY')" 
+                        title="Visualizar calendário por dia (Tecla: D)"
+                        aria-label="Visualizar calendário por dia">
+                        Mês
+                    </button>
+                    <button 
+                        data-mode="WEEK" 
+                        onclick="changeView('WEEK')" 
+                        title="Visualizar calendário por semana (Tecla: S)"
+                        aria-label="Visualizar calendário por semana">
+                        Semana
+                    </button>
+                    <button 
+                        data-mode="AGENDA" 
+                        onclick="changeView('AGENDA')" 
+                        title="Visualizar calendário em modo agenda (Tecla: A)"
+                        aria-label="Visualizar calendário em modo agenda">
+                        Cronograma
+                    </button>
+                </div>
+
+                <!-- CALENDAR CONTENT -->
+                <div class="calendar-content">
+                    <iframe
+                        id="calendarFrame"
+                        src=""
+                        title="Calendário do Movimento Olga Benario"
+                        frameborder="0"
+                        scrolling="no"
+                        loading="lazy">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- CALL TO ACTION -->
+    <section class="cta-section">
+        <div class="cta-content">
+            <h2>Leia o Jornal da Luta</h2>
+            <p>Acompanhe as notícias e análises do movimento popular</p>
+            <a href="https://averdade.org.br/" target="_blank" rel="noopener noreferrer" class="cta-button">Acesse A Verdade</a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2025 Movimento de Mulheres Olga Benario</p>
+        <p>Lutei pelo justo, pelo bom e pela melhor do mundo</p>
+    </footer>
+
+    <!-- SCRIPTS -->
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // Inicializar o iframe com a URL do calendário ao carregar a página
+        document.addEventListener('DOMContentLoaded', function() {
+            const iframe = document.getElementById('calendarFrame');
+            iframe.src = buildCalendarURL('AGENDA');
+        });
+    </script>
+</body>
+</html>

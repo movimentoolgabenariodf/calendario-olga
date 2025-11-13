@@ -1,0 +1,74 @@
+// Estado atual da visualização
+let currentMode = 'AGENDA';
+
+// Mapeamento de modos para labels
+const modeLabels = {
+    'DAY': 'Mês',
+    'WEEK': 'Semana',
+    'AGENDA': 'Cronograma'
+};
+
+/**
+ * Função para mudar a visualização do calendário
+ * @param {string} mode - Modo de visualização (DAY, WEEK, AGENDA)
+ */
+function changeView(mode) {
+    // Atualizar o estado atual
+    currentMode = mode;
+    
+    // Atualizar o iframe com a nova URL usando a função do config.js
+    const iframe = document.getElementById('calendarFrame');
+    iframe.src = buildCalendarURL(mode);
+    
+    // Atualizar os estados dos botões
+    updateButtonStates();
+    
+    // Adicionar feedback visual (scroll suave até o calendário)
+    setTimeout(() => {
+        const calendarContent = document.querySelector('.calendar-content');
+        if (calendarContent) {
+            calendarContent.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+    }, 300);
+}
+
+/**
+ * Atualizar os estados visuais dos botões
+ */
+function updateButtonStates() {
+    const buttons = document.querySelectorAll('.calendar-controls button');
+    
+    buttons.forEach(button => {
+        // Remover classe ativa de todos os botões
+        button.classList.remove('active');
+        
+        // Adicionar classe ativa ao botão correspondente ao modo atual
+        if (button.getAttribute('data-mode') === currentMode) {
+            button.classList.add('active');
+        }
+    });
+}
+
+/**
+ * Inicializar a página quando o DOM estiver carregado
+ */
+document.addEventListener('DOMContentLoaded', function() {
+    // Definir o estado inicial dos botões
+    updateButtonStates();
+    
+    // Adicionar listeners de teclado para acessibilidade
+    document.addEventListener('keydown', function(event) {
+        // Tecla 'D' para Dia
+        if (event.key === 'd' || event.key === 'D') {
+            changeView('DAY');
+        }
+        // Tecla 'S' para Semana
+        if (event.key === 's' || event.key === 'S') {
+            changeView('WEEK');
+        }
+        // Tecla 'A' para Agenda
+        if (event.key === 'a' || event.key === 'A') {
+            changeView('AGENDA');
+        }
+    });
+});
